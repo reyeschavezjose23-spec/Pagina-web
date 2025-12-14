@@ -1,0 +1,536 @@
+ <!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tipos de Aprendizajes y Autismos Interactivos</title>
+
+    <style>
+
+        /* ==============================
+           SELECTOR UNIVERSAL (reset)
+        ===============================*/
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #FFFFFF;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background: #1F1F78;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        section {
+            background: white;
+            max-width: 900px;
+            margin: 25px auto;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            color: #4b67f1;
+        }
+
+        button {
+            padding: 8px 14px;
+            background: #4b67f1;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background: #364ecf;
+        }
+
+        /* ==================================
+           SELECTOR POR CLASE (para remarcar
+           textos de actividades nuevas)
+        ===================================*/
+        .actividad {
+            background: #f3f4ff;
+            padding: 10px;
+            border-left: 4px solid #4b67f1;
+            border-radius: 5px;
+        }
+
+        /* Actividad visual */
+        #cuadro {
+            width: 200px;
+            height: 100px;
+            background: lightgray;
+            border-radius: 8px;
+            margin-top: 15px;
+        }
+
+        /* Actividad kinestésica */
+        #dragBox {
+            width: 120px;
+            height: 120px;
+            background: #aebdff;
+            border-radius: 10px;
+            text-align: center;
+            line-height: 120px;
+            cursor: grab;
+            margin-top: 15px;
+        }
+
+        /* ====================================================
+           SELECTOR DESCENDENTE (solo botones dentro de section)
+        =====================================================*/
+        section button {
+            margin-bottom: 8px;
+        }
+
+        /* ====================================================
+           SELECTOR POR ATRIBUTO (resaltar inputs)
+        =====================================================*/
+        input[type="text"] {
+            border: 2px solid #4b67f1;
+            padding: 8px;
+            border-radius: 5px;
+        }
+
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Tipos de Aprendizajes y Autismos</h1>
+    <h3>Reyes Chavez Jose Julian 5AM (PG)</h3>
+</header>
+
+<!-- APRENDIZAJE VISUAL -->
+<section>
+    <h2>1. Aprendizaje Visual</h2>
+    <p>Las personas con aprendizaje visual entienden mejor con colores, imágenes y demostraciones.</p>
+
+    <h3>Actividad Visual:</h3>
+    <p>Haz clic en el botón para cambiar el color del cuadro.</p>
+
+    <button onclick="cambiarColor()">Cambiar color</button>
+
+    <div id="cuadro"></div>
+</section>
+
+<!-- APRENDIZAJE AUDITIVO -->
+<section>
+    <h2>2. Aprendizaje Auditivo</h2>
+    <p>Quienes aprenden de forma auditiva comprenden mejor al escuchar explicaciones o sonidos.</p>
+
+    <h3>Actividad Auditiva:</h3>
+    <p>Reproduce el sonido para completar esta actividad.</p>
+
+    <button onclick="document.getElementById('audio').play()">Reproducir sonido</button>
+
+    <audio id="audio">
+        <source src="https://www.soundjay.com/buttons/sounds/button-16.mp3" type="audio/mpeg">
+    </audio>
+</section>
+
+<!-- APRENDIZAJE KINESTÉSICO -->
+<section>
+    <h2>3. Aprendizaje Kinestésico</h2>
+    <p>Las personas con aprendizaje kinestésico aprenden tocando, moviendo o manipulando objetos.</p>
+
+    <h3>Actividad Kinestésica:</h3>
+    <p>Arrastra el cuadro azul a cualquier lugar dentro de la página.</p>
+
+    <div id="dragBox" draggable="true">Arrástrame</div>
+</section>
+
+<!-- ================================
+     NUEVO: APRENDIZAJE LECTO–ESCRITO
+================================ -->
+<section>
+    <h2>4. Aprendizaje Lecto–Escrito</h2>
+    <p>Este tipo de estudiante aprende mejor leyendo y escribiendo.</p>
+
+    <div class="actividad">
+        <h3>Actividad Lecto–Escrita:</h3>
+        <p>Escribe una frase que resuma lo que has aprendido:</p>
+        <input type="text" id="textoEscrito" placeholder="Escribe aquí...">
+        <button onclick="mostrarTexto()">Mostrar frase</button>
+        <p id="resultadoTexto"></p>
+    </div>
+</section>
+
+<!-- ================================
+     NUEVO: APRENDIZAJE SOCIAL
+================================ -->
+<section>
+    <h2>5. Aprendizaje Social / Colaborativo</h2>
+    <p>Este aprendizaje se da mejor trabajando con otras personas.</p>
+
+    <div class="actividad">
+        <h3>Actividad Social:</h3>
+        <p>Haz clic para simular colaboración con otro estudiante.</p>
+        <button onclick="colaborar()">Colaborar</button>
+        <p id="resultadoColaboracion"></p>
+    </div>
+</section>
+
+<script>
+
+    // ACTIVIDAD VISUAL
+    function cambiarColor() {
+        const cuadro = document.getElementById("cuadro");
+        const colores = ["red", "blue", "green", "orange", "purple", "pink"];
+        cuadro.style.background = colores[Math.floor(Math.random() * colores.length)];
+    }
+
+    // ACTIVIDAD KINESTÉSICA (arrastrar)
+    const dragBox = document.getElementById("dragBox");
+
+    dragBox.addEventListener("dragstart", (e) => {
+        e.dataTransfer.setData("text/plain", "");
+    });
+
+    document.addEventListener("dragover", (e) => {
+        e.preventDefault();
+    });
+
+    document.addEventListener("drop", (e) => {
+        e.preventDefault();
+        dragBox.style.position = "absolute";
+        dragBox.style.left = e.pageX - 60 + "px";
+        dragBox.style.top = e.pageY - 60 + "px";
+    });
+
+    // ============================
+    // ACTIVIDAD LECTO–ESCRITA
+    // ============================
+    function mostrarTexto() {
+        const texto = document.getElementById("textoEscrito").value;
+        document.getElementById("resultadoTexto").innerText = texto
+            ? "Tu frase: " + texto
+            : "No escribiste nada aún.";
+    }
+
+    // ============================
+    // ACTIVIDAD SOCIAL
+    // ============================
+    function colaborar() {
+        document.getElementById("resultadoColaboracion").innerText =
+            "¡Has colaborado con otro estudiante exitosamente!";
+    }
+
+</script>
+<!-- ================================
+     NUEVO: APRENDIZAJE LÓGICO – ANALÍTICO
+================================ -->
+<section>
+    <h2>6. Aprendizaje Lógico – Analítico</h2>
+    <p>Este tipo de aprendizaje se basa en el razonamiento, comparación y análisis para comprender conceptos.</p>
+
+    <div class="actividad">
+        <h3>Actividad Analítica:</h3>
+        <p>Selecciona qué unidad de medida en CSS corresponde a cada descripción:</p>
+
+        <p>1. Unidad que depende del tamaño base del documento:</p>
+        <select id="preg1">
+            <option value="">Seleccionar</option>
+            <option value="px">px</option>
+            <option value="em">em</option>
+            <option value="rem">rem</option>
+            <option value="%">%</option>
+        </select>
+
+        <p>2. Unidad fija más usada en pantallas:</p>
+        <select id="preg2">
+            <option value="">Seleccionar</option>
+            <option value="px">px</option>
+            <option value="em">em</option>
+            <option value="rem">rem</option>
+            <option value="%">%</option>
+        </select>
+
+        <p>3. Unidad proporcional al tamaño del elemento contenedor:</p>
+        <select id="preg3">
+            <option value="">Seleccionar</option>
+            <option value="px">px</option>
+            <option value="em">em</option>
+            <option value="rem">rem</option>
+            <option value="%">%</option>
+        </select>
+
+        <button onclick="evaluarCSS()">Evaluar respuestas</button>
+
+        <p id="resultadoCSS"></p>
+    </div>
+</section>
+
+<script>
+function evaluarCSS() {
+    let correctas = 0;
+
+    if (document.getElementById("preg1").value === "rem") correctas++;
+    if (document.getElementById("preg2").value === "px") correctas++;
+    if (document.getElementById("preg3").value === "%") correctas++;
+
+    document.getElementById("resultadoCSS").innerText =
+        "Obtuviste " + correctas + " de 3 respuestas correctas.";
+}
+</script>
+<!-- ================================
+     NUEVO: APRENDIZAJE TECNOLÓGICO – DIGITAL
+================================ -->
+<section>
+    <h2>7. Aprendizaje Tecnológico – Digital</h2>
+    <p>Este aprendizaje se basa en investigar, probar herramientas digitales y comprender conceptos con el uso de tecnología.</p>
+
+    <div class="actividad">
+        <h3>Actividad Digital:</h3>
+        <p>Haz clic para aplicar un color con <strong>RGBA (con transparencia)</strong> a un recuadro:</p>
+
+        <button onclick="aplicarRGBA()">Aplicar color RGBA</button>
+
+        <div id="rgbaBox" style="
+            width: 200px;
+            height: 120px;
+            background: #ccc;
+            border-radius: 8px;
+            margin-top: 12px;">
+        </div>
+    </div>
+</section>
+
+<script>
+function aplicarRGBA() {
+    const box = document.getElementById("rgbaBox");
+
+    // Cambia a un color aleatorio con transparencia
+    const colores = [
+        "rgba(255, 0, 0, 0.5)",
+        "rgba(0, 100, 255, 0.5)",
+        "rgba(0, 200, 120, 0.5)",
+        "rgba(255, 150, 0, 0.5)",
+        "rgba(120, 0, 200, 0.5)"
+    ];
+
+    box.style.background = colores[Math.floor(Math.random() * colores.length)];
+}
+</script>
+<section>
+
+
+
+<section>
+    <h2>8. Aprendizaje Naturalista</h2>
+    <p>Este tipo de aprendizaje comprende mejor mediante comparaciones con la naturaleza y observando cómo funcionan las cosas en su entorno.</p>
+
+    <div class="actividad">
+        <h3>Actividad Naturalista:</h3>
+        <p>Haz clic en los botones para ver cómo cambia el "Modelo de Caja" como si fuera un fruto:</p>
+
+        <button onclick="cambiarCaja('padding')">Agregar “pulpa” (padding)</button>
+        <button onclick="cambiarCaja('border')">Agregar “cáscara” (border)</button>
+        <button onclick="cambiarCaja('margin')">Agregar “aire alrededor” (margin)</button>
+        <button onclick="resetCaja()">Reiniciar</button>
+
+        <div id="boxNatural" style="
+            width: 150px;
+            height: 150px;
+            background: #c8f7c5;
+            margin-top: 20px;
+            border: 2px solid green;
+            transition: 0.3s;">
+        </div>
+
+        <p id="textoNatural" style="margin-top: 10px;"></p>
+    </div>
+</section>
+
+<script>
+function cambiarCaja(tipo) {
+    const caja = document.getElementById("boxNatural");
+    const texto = document.getElementById("textoNatural");
+
+    if (tipo === "padding") {
+        caja.style.padding = "30px";
+        texto.textContent = "Añadiste la 'pulpa'. El padding es el espacio interno del fruto.";
+    }
+    if (tipo === "border") {
+        caja.style.border = "10px solid green";
+        texto.textContent = "Añadiste la 'cáscara'. El border protege al contenido.";
+    }
+    if (tipo === "margin") {
+        caja.style.margin = "40px";
+        texto.textContent = "Añadiste el 'aire'. El margin es el espacio alrededor del objeto.";
+    }
+}
+
+function resetCaja() {
+    const caja = document.getElementById("boxNatural");
+    const texto = document.getElementById("textoNatural");
+
+    caja.style.padding = "0px";
+    caja.style.border = "2px solid green";
+    caja.style.margin = "20px";
+    texto.textContent = "Modelo de Caja reiniciado.";
+}
+</script>
+
+<!-- ================================
+     NUEVA SECCIÓN: TIPOS DE AUTISMO
+================================ -->
+<style>
+    /* Fondo suave para tarjetas de autismo */
+    .autismo-bg {
+        background: linear-gradient(to right, #c7d2fe, #eef2ff);
+        padding: 25px;
+        border-radius: 15px;
+        margin-top: 30px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        font-family: "Trebuchet MS", sans-serif;
+    }
+
+    .autismo-tarjeta {
+        background: white;
+        border-radius: 12px;
+        padding: 20px;
+        margin: 15px 0;
+        border-left: 8px solid #4b67f1;
+        position: relative;
+    }
+
+    .autismo-tarjeta h3 {
+        color: #1F1F78;
+        margin: 0;
+    }
+
+    .autismo-tarjeta p {
+        font-size: 15px;
+        line-height: 1.5;
+    }
+
+    /* Caja interactiva */
+    #autismoBox {
+        width: 180px;
+        height: 120px;
+        background: #dbeafe;
+        border: 3px solid #1E3A8A;
+        border-radius: 10px;
+        margin-top: 15px;
+        transition: 0.3s;
+    }
+
+    /* Botones especiales */
+    .a-btn {
+        background: #1E3A8A;
+        color: white;
+        padding: 10px 16px;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 14px;
+        margin-right: 8px;
+    }
+
+    .a-btn:hover {
+        background: #142f72;
+    }
+</style>
+
+<section class="autismo-bg">
+    <h2 style="color:#1F1F78; text-align:center; font-size: 28px;">TIPOS DE AUTISMOS</h2>
+    <p style="text-align:center;">
+        El espectro autista incluye diferentes formas de procesar el mundo.Conoceremos sobre algunos tipos y actividades interactivas.
+    </p>
+
+    <!-- TARJETA 1 -->
+    <div class="autismo-tarjeta">
+        <h3>Autismo de Alto Funcionamiento (AAF)</h3>
+        <p>
+            Se caracteriza por habilidades cognitivas dentro o por encima del promedio, pero con retos en interacción social y sensibilidad sensorial.
+        </p>
+    </div>
+
+    <!-- TARJETA 2 -->
+    <div class="autismo-tarjeta">
+        <h3>Autismo Nivel 1 (Necesita apoyo)</h3>
+        <p>
+            La persona puede comunicarse verbalmente, pero tiene dificultades para adaptarse a cambios y comprender reglas sociales.
+        </p>
+    </div>
+
+    <!-- TARJETA 3 -->
+    <div class="autismo-tarjeta">
+        <h3>Autismo Nivel 2 (Apoyo notable)</h3>
+        <p>
+            Presentan dificultades más marcadas para comunicarse y requieren acompañamiento constante para su día a día.
+        </p>
+    </div>
+
+    <!-- TARJETA 4 -->
+    <div class="autismo-tarjeta">
+        <h3>Autismo Nivel 3 (Apoyo muy significativo)</h3>
+        <p>
+            Necesitan asistencia continua. Pueden tener poca comunicación verbal y alta sensibilidad sensorial.
+        </p>
+    </div>
+
+    <h3 style="margin-top:25px;">Actividad sobre el Modelo de Caja y Autismo:</h3>
+    <p>Haz clic en los botones para modificar esta caja y representar diferentes niveles del espectro:</p>
+
+    <button class="a-btn" onclick="autismoCambiar('nivel1')">Nivel 1 – Leve</button>
+    <button class="a-btn" onclick="autismoCambiar('nivel2')">Nivel 2 – Notable</button>
+    <button class="a-btn" onclick="autismoCambiar('nivel3')">Nivel 3 – Significativo</button>
+    <button class="a-btn" onclick="autismoCambiar('reset')">Reiniciar</button>
+
+    <div id="autismoBox"></div>
+
+    <p id="autismoTexto" style="margin-top:10px; font-weight:bold;"></p>
+</section>
+
+<script>
+function autismoCambiar(nivel) {
+    const box = document.getElementById("autismoBox");
+    const texto = document.getElementById("autismoTexto");
+
+    if (nivel === "nivel1") {
+        box.style.background = "#d1fae5";
+        box.style.padding = "10px";
+        box.style.borderWidth = "3px";
+        texto.textContent = "Nivel 1: Cambios ligeros representan apoyo básico.";
+    }
+
+    if (nivel === "nivel2") {
+        box.style.background = "#fef3c7";
+        box.style.padding = "25px";
+        box.style.borderWidth = "6px";
+        texto.textContent = "Nivel 2: Mayor padding y borde representan apoyo notable.";
+    }
+
+    if (nivel === "nivel3") {
+        box.style.background = "#fecaca";
+        box.style.padding = "40px";
+        box.style.borderWidth = "10px";
+        texto.textContent =
+            "Nivel 3: Gran padding y borde simbolizan necesidades de apoyo significativo.";
+    }
+
+    if (nivel === "reset") {
+        box.style.background = "#dbeafe";
+        box.style.padding = "0px";
+        box.style.borderWidth = "3px";
+        texto.textContent = "Caja reiniciada.";
+    }
+}
+</script>
+
+
+</body>
+</html>
